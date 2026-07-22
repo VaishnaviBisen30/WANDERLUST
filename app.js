@@ -22,8 +22,6 @@ const userRouter = require("./routes/user.js");
 
 const ExpressError = require("./utils/ExpressError.js");
 
-
-
 const dbUrl = process.env.ATLASDB_URL;
 
 // DATABASE CONNECTION
@@ -53,7 +51,7 @@ const store = MongoStore.create({
   touchAfter: 24 * 3600,
 });
 
-store.on("error", () => {
+store.on("error", (error) => {
   console.log("Error in mongo session store", error);
 });
 
@@ -104,6 +102,14 @@ app.use((req, res, next) => {
 
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
+app.use("/listings", listingsRouter);
+app.use("/listings/:id/reviews", reviewsRouter);
+
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
+
+app.use("/", userRouter);
 app.use("/", userRouter);
 
 // // HOME ROUTE
