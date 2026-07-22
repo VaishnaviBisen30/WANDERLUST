@@ -30,14 +30,16 @@ const listingSchema = new Schema({
       type: String, // Don't do `{ location: { type: String } }`
       enum: ["Point"], // 'location.type' must be 'Point'
       required: true,
+      default: "Point",
     },
     coordinates: {
       type: [Number],
       required: true,
+      default: [0, 0],
     },
-    category : {
-      type : String,
-      enum : ["mountains","arctic","farms","deserts"],
+    category: {
+      type: String,
+      enum: ["mountains", "arctic", "farms", "deserts"],
     },
   },
 });
